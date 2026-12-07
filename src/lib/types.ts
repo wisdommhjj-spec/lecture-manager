@@ -180,6 +180,16 @@ export interface AppNotice {
   text: string;
 }
 
+/** 운영 에이전트 항목에 대한 담당자의 결정 기록 */
+export interface AgentLogEntry {
+  id: string;
+  at: string;
+  itemId: string;
+  title: string;
+  action: "approved" | "snoozed";
+  note?: string;
+}
+
 export interface AppData {
   version: number;
   instructors: Instructor[];
@@ -194,6 +204,7 @@ export interface AppData {
   assignments?: Assignment[];
   notices?: AppNotice[]; // 알림 기록 (데모에서는 실제로 보내지 않고 기록만 남김)
   simNow?: string; // 데모용 가상 시계 (ISO)
+  agentLog?: AgentLogEntry[]; // 운영 에이전트 승인·보류 기록
 }
 
 /** 서류 패키지 화면에서 확정하는 강의계획서 (일정 + 과목 내용 묶음 + 수정) */
