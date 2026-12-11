@@ -89,3 +89,18 @@ describe("운영 에이전트", () => {
     expect(briefing([])).toContain("없습니다");
   });
 });
+
+describe("후원 비율 설정", () => {
+  it("설정이 없으면 20%, 바꾸면 그 비율로 계산하고 원천징수를 끄면 지급액이 달라진다", async () => {
+    const { donationRateOf, DEFAULT_DONATION_RATE } = await import("../package");
+    const d = demoData();
+    expect(donationRateOf(d)).toBe(DEFAULT_DONATION_RATE);
+    const l = { ...d.lectures[0], account: "corp" as const, unitPrice: 50000, sessions: 4, units: undefined, noDonation: false };
+    const id = l.instructorIds[0];
+    const base = payCalc(d, l, id);
+    expect([base.fee, base.don, base.tax, base.net]).toEqual([200000, 40000, 6600, 153400]);
+    const d2 = { ...d, settings: { ...d.settings, donationRate: 10, withholding: { on: false, rate: 3.3 } } };
+    const other = payCalc(d2, l, id);
+    expect([other.don, other.tax, other.net]).toEqual([20000, 0, 180000]);
+  });
+});
