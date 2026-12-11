@@ -29,6 +29,7 @@ export default function AssignPage() {
   const [lecId, setLecId] = useState("");
   const [mode, setMode] = useState<"auto" | "manual">("auto");
   const [needed, setNeeded] = useState(2);
+  const [neededFor, setNeededFor] = useState("");
   const [pinned, setPinned] = useState<string[]>([]);
   const [declining, setDeclining] = useState<string | null>(null);
   const [reason, setReason] = useState("");
@@ -41,6 +42,14 @@ export default function AssignPage() {
     const open = lectures.find((l) => l.instructorIds.length === 0) ?? lectures[0];
     if (open) setLecId(open.id);
   }, [data, lecId, lectures]);
+
+  const lecNeeded = data?.lectures.find((l) => l.id === lecId)?.neededInstructors;
+  useEffect(() => {
+    // 강의요청에 입력한 필요 강사 수를 출강을 고를 때마다 기본값으로 가져옵니다.
+    if (!lecId || neededFor === lecId) return;
+    setNeededFor(lecId);
+    setNeeded(lecNeeded ?? 2);
+  }, [lecId, lecNeeded, neededFor]);
 
   if (!data) return <p className="muted">불러오는 중…</p>;
   const lec = data.lectures.find((l) => l.id === lecId);
@@ -120,6 +129,7 @@ export default function AssignPage() {
           <label className="label">
             필요 강사 수
             <input className="input" type="number" min={1} max={10} value={needed} onChange={(e) => setNeeded(Math.max(1, Number(e.target.value) || 1))} />
+            <span className="text-xs text-muted font-normal">강의요청 때 입력한 값{lec?.neededInstructors ? ` (${lec.neededInstructors}명)` : ""}을 불러옵니다.</span>
           </label>
           <div className="label">
             배정 방식

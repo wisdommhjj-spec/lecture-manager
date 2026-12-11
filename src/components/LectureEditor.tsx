@@ -14,6 +14,7 @@ export function blankLecture(data: AppData, date?: string): Lecture {
     place: "",
     sessions: 2,
     minutesPerSession: 40,
+    neededInstructors: 1,
     leadId: "",
     instructorIds: [],
     unitPrice: null,
@@ -121,6 +122,17 @@ export default function LectureEditor({
               <input className="input" type="number" min={10} step={5} value={l.minutesPerSession} onChange={(e) => set("minutesPerSession", Number(e.target.value) || 40)} />
             </label>
           </div>
+          <label className="label">
+            필요 강사 수(명)
+            <input
+              className="input"
+              type="number"
+              min={1}
+              max={10}
+              value={l.neededInstructors ?? 1}
+              onChange={(e) => set("neededInstructors", Math.max(1, Number(e.target.value) || 1))}
+            />
+          </label>
           <label className="label">
             강사 1인 1차시 단가(원)
             <input
