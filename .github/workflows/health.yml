@@ -20,7 +20,7 @@ jobs:
       - name: 자동 테스트 (정산 계산, 배정 규칙, 점검 규칙)
         run: npm test
       - name: 운영 점검 명령이 도는지 확인
-        run: npm run check -- --date 2026-11-30 --json > check.json && node -e "const j=require('./check.json'); if(!j.items.length) process.exit(1); console.log(j.summary)"
+        run: npm run --silent check -- --date 2026-11-30 --json > check.json && node -e "const j=require('./check.json'); if(!j.items.length) process.exit(1); console.log(j.summary)"
       - name: 공개 주소가 열리는지 확인 (3번 재시도)
         run: |
           for i in 1 2 3; do
