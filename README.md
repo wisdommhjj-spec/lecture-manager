@@ -57,6 +57,19 @@ npm run dev
 
 브라우저에서 http://localhost:3000 을 엽니다. 처음 열면 데모 데이터가 들어 있습니다. 오른쪽 위 **데모 초기화**를 누르면 처음 상태로 돌아갑니다.
 
+### 운영 점검 명령 (에이전트용)
+
+앱의 '운영 점검' 화면과 같은 규칙을 터미널에서도 실행할 수 있습니다. 읽기만 하며 데이터를 고치거나 메일을 보내지 않습니다.
+
+```bash
+npm run check                          # 데모 데이터를 오늘 날짜로 점검
+npm run check -- --date 2026-11-30     # 기준일 지정
+npm run check -- --file 백업.json      # 설정 화면에서 내려받은 백업 파일 점검
+npm run check -- --json                # JSON으로 출력
+```
+
+`npm test`는 정산·배정·점검 규칙의 자동 테스트이며, GitHub Actions(`.github/workflows/health.yml`)가 매일 테스트와 공개 주소 접속을 확인합니다.
+
 ### 메일 발송 설정
 
 메일 없이도 서류 확인과 zip 내려받기는 됩니다. 메일까지 보내려면 `.env.local`에 다음 값을 채웁니다.
