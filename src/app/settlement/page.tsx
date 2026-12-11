@@ -157,6 +157,24 @@ export default function Settlement() {
       </div>
 
       <label className="flex flex-wrap items-center gap-2 text-sm text-ink">
+        강사료에서 조합 후원금
+        <input
+          className="input w-16 py-0.5 text-right"
+          type="number"
+          step={1}
+          min={0}
+          max={100}
+          aria-label="후원 비율"
+          value={rate}
+          onChange={(e) => {
+            const n = Math.min(100, Math.max(0, Number(e.target.value) || 0));
+            update((d) => ({ ...d, settings: { ...d.settings, donationRate: n } }));
+          }}
+        />
+        % <span className="text-xs text-muted">(단체마다 다르면 여기서 바꿉니다. 기본 20%)</span>
+      </label>
+
+      <label className="flex flex-wrap items-center gap-2 text-sm text-ink">
         <input
           type="checkbox"
           checked={wh.on}
